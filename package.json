@@ -1,6 +1,6 @@
 {
   "name": "clipsmartai-mcp",
-  "version": "1.0.0",
+  "version": "1.9.1",
   "description": "Official MCP server bridge for ClipSmartAI — browser AI viral hook detection, 11-language short-form scoring, FFmpeg 9:16 crop & -14 LUFS loudness commands, and 22-platform AI video clipper pricing benchmarks.",
   "type": "module",
   "bin": {

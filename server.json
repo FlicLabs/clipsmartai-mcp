@@ -1,10 +1,10 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-11-25/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.clipsmartai/viral-clip-studio",
-  "title": "ClipSmartAI — Browser AI Viral Clip Maker & Hormozi Caption Studio",
-  "description": "Zero-login browser-native AI viral clip maker, kinetic Hormozi caption generator, Whisper viral hook scorer, FFmpeg 9:16 crop & -14 LUFS loudness command generator, and 22-platform AI video clipper benchmark MCP server.",
-  "version": "1.9.0",
-  "websiteUrl": "https://clipsmartai.com",
+  "title": "ClipSmartAI MCP Studio",
+  "description": "Zero-auth AI viral clip maker, podcast RSS hook scorer & 9:16 FFmpeg MCP server.",
+  "version": "1.9.1",
+  "websiteUrl": "https://clipsmartai.com/mcp",
   "repository": {
     "url": "https://github.com/FlicLabs/clipsmartai-mcp",
     "source": "github"
@@ -14,28 +14,5 @@
       "type": "streamable-http",
       "url": "https://clipsmartai.com/api/mcp"
     }
-  ],
-  "tools": [
-    {
-      "name": "analyze_viral_hooks",
-      "description": "Score short-form viral hooks across 11 languages (en, es, pt, de, fr, ja, ko, tr, id, it, hi) and return a shareable Viral Hook Audit URL."
-    },
-    {
-      "name": "generate_ffmpeg_9x16",
-      "description": "Return a deterministic local FFmpeg 9:16 vertical crop and -14 LUFS loudness normalization command."
-    },
-    {
-      "name": "compare_ai_clippers",
-      "description": "Compare verified 2026 pricing, free tiers, and 4K/SRT support across ClipSmartAI, OpusClip, Submagic, Descript, Vizard, Riverside, and 16 other video clippers."
-    },
-    {
-      "name": "get_creator_program",
-      "description": "Get live ClipSmartAI $5 Pass, $19/mo Pro, $49 Done-For-You Episode Pack, and 25% lifetime creator partner terms."
-    }
-  ],
-  "capabilities": {
-    "tools": {
-      "listChanged": false
-    }
-  }
+  ]
 }
