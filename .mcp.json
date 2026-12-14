@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "clipsmartai": {
+      "type": "http",
+      "url": "https://clipsmartai.com/api/mcp"
+    }
+  }
+}

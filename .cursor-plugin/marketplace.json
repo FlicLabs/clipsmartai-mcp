@@ -1,0 +1,19 @@
+{
+  "name": "clipsmartai-plugins",
+  "owner": {
+    "name": "ClipSmartAI",
+    "email": "35159900+theguysaccount@users.noreply.github.com"
+  },
+  "plugins": [
+    {
+      "name": "clipsmartai",
+      "version": "1.9.2",
+      "source": "./",
+      "description": "Score video hooks, plan podcast clips, generate FFmpeg commands and compare AI clippers.",
+      "author": {
+        "name": "ClipSmartAI",
+        "email": "35159900+theguysaccount@users.noreply.github.com"
+      }
+    }
+  ]
+}

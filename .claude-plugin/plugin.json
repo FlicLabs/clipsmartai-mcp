@@ -1,0 +1,37 @@
+{
+  "name": "clipsmartai",
+  "version": "1.9.2",
+  "description": "Score video hooks, plan podcast clips, generate FFmpeg commands and compare AI clippers.",
+  "author": {
+    "name": "ClipSmartAI",
+    "email": "35159900+theguysaccount@users.noreply.github.com"
+  },
+  "homepage": "https://clipsmartai.com/mcp",
+  "repository": "https://github.com/FlicLabs/clipsmartai-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "streamable-http",
+    "stdio",
+    "nodejs",
+    "claude-code",
+    "cursor-plugin",
+    "codex-plugin",
+    "agent-skills",
+    "ai-video-clipper",
+    "ffmpeg",
+    "hormozi-captions",
+    "shorts",
+    "tiktok",
+    "podcast",
+    "rss",
+    "video-editing",
+    "captions",
+    "clipsmartai"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "privacyPolicyUrl": "https://clipsmartai.com/mcp#privacy"
+}

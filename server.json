@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.clipsmartai/viral-clip-studio",
   "title": "ClipSmartAI MCP Studio",
-  "description": "Zero-auth AI viral clip maker, podcast RSS hook scorer & 9:16 FFmpeg MCP server.",
-  "version": "1.9.1",
+  "description": "Score video hooks, plan podcast clips, generate FFmpeg commands and compare AI clippers.",
+  "version": "1.9.2",
   "websiteUrl": "https://clipsmartai.com/mcp",
   "repository": {
     "url": "https://github.com/FlicLabs/clipsmartai-mcp",
@@ -13,6 +13,15 @@
     {
       "type": "streamable-http",
       "url": "https://clipsmartai.com/api/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://clipsmartai.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
     }
   ]
 }

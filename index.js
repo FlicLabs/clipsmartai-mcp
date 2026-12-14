@@ -7,14 +7,14 @@
 import readline from "node:readline";
 
 const MCP_ENDPOINT = process.env.CLIPSMARTAI_MCP_URL || "https://clipsmartai.com/api/mcp";
-const PKG_VERSION = "1.9.1";
+const PKG_VERSION = "1.9.2";
 
 async function forwardRpc(payload) {
   const res = await fetch(MCP_ENDPOINT, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Accept": "application/json",
+      "Accept": "application/json, text/event-stream",
       "User-Agent": `clipsmartai-mcp/${PKG_VERSION}`,
     },
     body: JSON.stringify(payload),
@@ -28,7 +28,7 @@ async function forwardRpc(payload) {
 
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   process.stdout.write(
-    `clipsmartai-mcp v${PKG_VERSION}\nStdio JSON-RPC 2.0 bridge to ${MCP_ENDPOINT}\nDocs & live tester: https://clipsmartai.com/mcp\nFlags: --self-test | --help\n`
+    `clipsmartai-mcp v${PKG_VERSION}\nStdio JSON-RPC 2.0 bridge to ${MCP_ENDPOINT}\nDocs & privacy: https://clipsmartai.com/mcp\nFlags: --self-test | --help\n`
   );
   process.exit(0);
 }
@@ -43,6 +43,12 @@ if (process.argv.includes("--self-test")) {
     });
     const list = await forwardRpc({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
     const tools = (list?.result?.tools || []).map((t) => t.name);
+    if (!init?.result?.serverInfo || !tools.includes("generate_ffmpeg_9x16")) throw new Error("Incomplete MCP response");
+    const call = await forwardRpc({
+      jsonrpc: "2.0", id: 3, method: "tools/call",
+      params: { name: "compare_ai_clippers", arguments: {} },
+    });
+    if (!call?.result?.structuredContent?.tools?.length) throw new Error("Empty clipper catalog");
     process.stdout.write(`${JSON.stringify({ ok: Boolean(init?.result?.serverInfo), endpoint: MCP_ENDPOINT, tools })}\n`);
   })().catch((err) => {
     process.stderr.write(`${err?.message || "self-test failed"}\n`);
