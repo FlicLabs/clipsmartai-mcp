@@ -1,6 +1,28 @@
 # ClipSmartAI MCP
 
-Score video hooks, plan podcast clips, generate FFmpeg commands and compare AI clippers. The Node.js bridge forwards requests to the [hosted service](https://clipsmartai.com/mcp) over Streamable HTTP. No API key is required.
+ClipSmartAI uses text cues to suggest cuts from transcripts or public podcasts. Paid AI suggests hooks and captions. The server returns text only.
+
+Free previews need no key. $5 buys 25 AI credits for this server, with no subscription. Each successful AI request costs one credit. Failed requests are free. A timed-out request may still succeed. Check your balance before retrying.
+
+[Review AI credits and recover a key](https://clipsmartai.com/api/mcp/access) · [Try a free preview](https://clipsmartai.com/mcp)
+
+After checkout, store your key in your MCP client’s secret settings and configure it to send `Authorization: Bearer <key>`. Keep the key out of chat, tool inputs and URLs. Set `useCredit` to `true` only after the user approves spending one credit on that request.
+
+For the local bridge, store the key in `CLIPSMARTAI_MCP_KEY`. The official endpoint is `https://clipsmartai.com/api/mcp`.
+
+Cloudflare Workers AI processes paid inputs. Submit only material you have permission to share. Use `get_pricing` for terms and your key’s balance or `prepare_checkout` for a checkout link. Neither charges you.
+
+Podcast directories receive search terms. Feed hosts receive requests for selected feeds. ClipSmartAI returns text without publishing it. Check estimated timings against the recording and review FFmpeg commands before running them.
+
+## Tools
+
+- `analyze_viral_hooks` — Preview transcript cuts using text cues. Paid AI suggests hooks and captions. Check estimated timings against the recording.
+- `generate_ffmpeg_9x16` — Build a vertical FFmpeg clip command with optional loudness normalization. Review the command before running it.
+- `compare_ai_clippers` — Compare published editor plans for a given workload. Verify prices before buying.
+- `clip_podcast_show` — Preview cuts from a public podcast by name or HTTPS feed. Check any transcript excerpts or episode notes against the recording. Paid AI suggests hooks and captions.
+- `get_creator_program` — Check creator portal availability and review published offers.
+- `get_pricing` — Read the terms and check the balance of a supplied MCP key. This tool is free.
+- `prepare_checkout` — Get a link to review 25 AI credits for $5. Only the user can complete checkout on Stripe.
 
 ## Connect
 
@@ -22,19 +44,15 @@ For a stdio client with Node.js 18 or newer, run the bridge directly from GitHub
 npx -y github:FlicLabs/clipsmartai-mcp
 ```
 
-## Tools
+## Privacy and verification
 
-| Tool | What it does |
-| --- | --- |
-| `analyze_viral_hooks` | Suggest short clips and captions from a shareable transcript. Timings and scores are estimates. |
-| `generate_ffmpeg_9x16` | Build an FFmpeg vertical crop command with optional loudness normalization. Review before running. |
-| `compare_ai_clippers` | Compare published plan details for 22 editors and show the requested workload. |
-| `clip_podcast_show` | Suggest hooks for a public podcast by name or RSS URL. Check transcript source and timing against audio. |
-| `get_creator_program` | Check creator portal availability and return current public pricing and sponsorship offers. |
+Vercel and Cloudflare process requests. Your client and hosting providers may retain network metadata. RSIO records tool counts and errors by broad client category, without inputs or access keys. The MCP handlers don’t save private drafts.
 
-## Privacy and limits
+Stripe handles checkout. Save each key. Older keys keep their remaining credits. For 30 days after purchase, anyone using this browser profile with the site cookie can recover the latest key for this server. Clearing the cookie disables recovery here.
 
-Send only transcripts you have permission to share publicly. The service may save shareable analyses. Check estimated timings against the recording. Review FFmpeg overwrite options before running commands. See the [MCP privacy policy](https://clipsmartai.com/mcp#privacy) and [security policy](SECURITY.md).
+[Tool schemas](https://clipsmartai.com/.well-known/mcp/server-card.json) · [Registry manifest](https://clipsmartai.com/server.json) · [Data policy](https://clipsmartai.com/mcp#privacy)
+
+`node index.js --self-test` checks discovery without spending a credit.
 
 ## Skill and validation
 

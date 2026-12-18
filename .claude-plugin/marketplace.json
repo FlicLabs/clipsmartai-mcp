@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "clipsmartai",
-      "version": "1.9.2",
+      "version": "1.10.0",
       "source": "./",
-      "description": "Score video hooks, plan podcast clips, generate FFmpeg commands and compare AI clippers.",
+      "description": "Preview suggested cuts from transcripts and podcasts for free. $5 buys 25 AI analyses.",
       "author": {
         "name": "ClipSmartAI",
         "email": "35159900+theguysaccount@users.noreply.github.com"
@@ -17,7 +17,7 @@
     }
   ],
   "metadata": {
-    "description": "Score video hooks, plan podcast clips, generate FFmpeg commands and compare AI clippers."
+    "description": "Preview suggested cuts from transcripts and podcasts for free. $5 buys 25 AI analyses."
   },
   "privacyPolicyUrl": "https://clipsmartai.com/mcp#privacy"
 }

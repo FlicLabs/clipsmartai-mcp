@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.clipsmartai/viral-clip-studio",
-  "title": "ClipSmartAI MCP Studio",
-  "description": "Score video hooks, plan podcast clips, generate FFmpeg commands and compare AI clippers.",
-  "version": "1.9.2",
+  "title": "ClipSmartAI MCP",
+  "description": "Preview suggested cuts from transcripts and podcasts for free. $5 buys 25 AI analyses.",
+  "version": "1.10.0",
   "websiteUrl": "https://clipsmartai.com/mcp",
   "repository": {
     "url": "https://github.com/FlicLabs/clipsmartai-mcp",
